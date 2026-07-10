@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài tập 28 - Tính tổng số chia hết cho 3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h3 {
+      color: #333;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label {
+      display: inline-block;
+      width: 80px;
+    }
+    input {
+      padding: 6px;
+      margin-bottom: 12px;
+      width: 150px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h3>Bài tập 28: Tính tổng các số chia hết cho 3 trong khoảng [đầu, cuối]</h3>
+
+  <form onsubmit="handleSubmit(event)">
+    <label for="start">Số đầu:</label>
+    <input type="text" id="start"><br>
+
+    <label for="end">Số cuối:</label>
+    <input type="text" id="end"><br>
+
+    <button type="submit">Tính tổng</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      const start = Number(document.getElementById("start").value);
+      const end = Number(document.getElementById("end").value);
+
+      if (isNaN(start) || isNaN(end)) {
+        document.getElementById("result").innerText = "Vui lòng nhập số hợp lệ!";
+        return;
+      }
+
+      let sum = 0;
+      let from = Math.min(start, end);
+      let to = Math.max(start, end);
+
+      for (let i = from; i <= to; i++) {
+        if (i % 3 === 0) {
+          sum += i;
+        }
+      }
+
+      console.log("Tổng các số chia hết cho 3 từ " + start + " đến " + end + " là: " + sum);
+      document.getElementById("result").innerText =
+        "Tổng các số chia hết cho 3 là: " + sum;
+    }
+  </script>
+</body>
+</html>
